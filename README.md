@@ -197,6 +197,8 @@ SHA-256  : D9E3480F596B9FADD9F8663E4D168CA2E66759A7F8840AE16E7137FF9C884BAA
 
 ![高能输出模式](images/02-dashboard-high-power.png)
 
+仪表作者：[@shaun071212-cell](https://github.com/shaun071212-cell)
+
 - 左右**金色点阵矩阵**随功率呼吸点亮。
 - 车速放大至 `41`，标题切换「**高能输出**」并显示 `2850 W`。
 
