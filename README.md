@@ -4,7 +4,7 @@
 >
 > 平台：**BES2003**（Cortex-M33 AP + 双核 Cortex-A7，NuttX + LVGL）
 > 适用设备：九号（Segway-Ninebot）电动两轮车 **TFT 彩色仪表** 系列
-> 仓库内容：米系固件 · 主题资源包 · 安卓刷写工具 · 界面预览
+> 仓库内容：米系固件 · 主题资源包 · 安卓 / iOS 刷写工具 · 界面预览
 
 ---
 
@@ -174,6 +174,13 @@ SHA-256  : 3BF0D7548CEE21C1129E62CE8E591570EDC0DCAECDFAD8F0909A10778386FDED
 SHA-256  : 4FBC9A40FF43FA5795114BAC13BAA8865D7868EBF4BA639447410F0E93B44071
 ```
 
+### 2.1 iOS 版刷写工具：`ios/`（miosflasher iOS · SwiftUI 重制）
+
+把 `miosflasher_v1.6.2.apk` 协议级逆向重写为 Swift / SwiftUI 的 iOS 实现：BLE 认证（Encryption2 临时配对）、固件 OTA（TCP 16868，D2X5 四分区 A/B 包）与主题管理（MTH1，TCP/UDP 16869）与安卓版逐字节一致；构建时同样注入 v1.6.2 固件包与三套成品主题。iOS 受系统限制无法自动加入车机热点，需在系统设置中手动连接；配对密钥保存在 Keychain。
+
+- 源码目录：[`ios/`](ios/)（App / 协议核心 MiOSFlasherCore / 上游自动同步脚本 / XcodeGen 工程）
+- 未签名 IPA 与 Releases：[xmgzxmgz/mios-flasher-ios](https://github.com/xmgzxmgz/mios-flasher-ios)（[v1.6.2 Release](https://github.com/xmgzxmgz/mios-flasher-ios/releases/tag/v1.6.2)，自签后安装）
+
 ### 3. 内置主题包：`themes/*.ntm`
 
 > 💡 **着重说明**：由于仪表原厂系统分区（XIP）剩余空间不足，固件内置的默认 MiOS 界面已无法继续大规模扩展字库、图层与复杂动效。**强烈推荐刷机后直接导入置顶第 1 位的 [`themes/xiaomi_os.ntm`](themes/xiaomi_os.ntm) 全量版主题包，即可享受完整体的 MiOS 主题视觉与全套动效！**
@@ -293,6 +300,7 @@ ninebot-tft-miui-firmware/
 │   └── mios-tft.bin                 # 新版米系固件
 ├── apk/
 │   └── miosflasher.apk              # 安卓刷写工具
+├── ios/                             # iOS 版刷写工具（SwiftUI 重制，源码）
 ├── themes/
 │   ├── xiaomi_os.ntm                # 小米澎湃 OS · 光域（MiOS 全量版主题包，推荐导入）
 │   ├── eva_system01.ntm             # EVA 战术蜂窝主题包
